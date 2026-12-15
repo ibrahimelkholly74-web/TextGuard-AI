@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "max_sequence_length": 256,
+  "recurrent_models": {
+    "built_from_split": "train_only",
+    "max_vocab_size": 20000,
+    "special_tokens": {
+      "<PAD>": 0,
+      "<UNK>": 1
+    },
+    "raw_vocab_file": "data/vocab_raw.json",
+    "raw_vocab_size": 20000,
+    "preprocessed_vocab_file": "data/vocab_cleaned.json",
+    "preprocessed_vocab_size": 20000,
+    "tokenization": "lowercase + whitespace split",
+    "truncation": "first 256 tokens",
+    "padding": "right-padded with <PAD> (0) to length 256; masked out via (x != 0) during mean pooling"
+  },
+  "transformer_models": {
+    "BERT": {
+      "pretrained_model_name": "bert-base-uncased",
+      "first_token": "[CLS] (index 0, 768-dim representation)",
+      "padding": true,
+      "truncation": true,
+      "max_length": 256,
+      "uses_attention_mask": true
+    },
+    "RoBERTa": {
+      "pretrained_model_name": "roberta-base",
+      "first_token": "<s> (index 0, 768-dim representation)",
+      "padding": true,
+      "truncation": true,
+      "max_length": 256,
+      "uses_attention_mask": true
+    }
+  }
+}
